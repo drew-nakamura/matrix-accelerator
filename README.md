@@ -9,6 +9,7 @@ How to Use:
   Load start if mat B addr to 0x11001008
   Load outpout mat addr to    0x1100100C
   Load any value to           0x11001000 to begin 
+All other information and results will be on the final paper. All simulations done on Vivado using the Basys 3 Board.
 
 ## OTHER WORK LOADS USED TO TEST
 Multi-Cycle: Made in CPE 233
