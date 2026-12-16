@@ -1,4 +1,4 @@
-# matrix-accelerato
+# matrix-accelerator
 Drew &amp; Mariella's Matrix-Accelerator
 CPU: Pipelined RV32I
 Interface: Simple memory mapped
