@@ -19,6 +19,18 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
+// SystolicArray (
+//     .CLK(),
+//     .RST(),
+//     .en(),
+//     .A(),
+//     .b(),
+//     .PE_SEL1(),
+//     .PE_SEL2(),
+//     .R1(),
+//     .R2(),
+//     .done()
+// );
 
 module SystolicArray(
     input logic CLK, 
@@ -41,16 +53,18 @@ module SystolicArray(
     
     always_ff @(posedge CLK) begin
         if(RST) begin
-            cycle = 0;
-            done = 0;
-        end else if(en) begin
-            if(cycle == 4'd12) begin
-                done = 1;
+            cycle <= 0;
+            done <= 0;
+        end 
+        else if(en) begin
+            if(cycle == 4'd11) begin
+                done <= 1;
             end 
+            else if(cycle < 11) cycle <= cycle + 1'b1;
         end
         else begin
-            cycle = 0;
-            done = 0;
+            cycle <= 0;
+            done <= 0;
         end
         prev_en = en;
     end
@@ -331,14 +345,9 @@ module SystolicArray(
                     //Set/Unset PEs
                     MX[15] = 8'b0; MY[15] = 8'b0;
                 end
-                4'd11: begin
-                    done = 1'b1;
-                end
                 default: begin
                 end
             endcase
-            if(cycle < 11)
-                cycle++;
         end else begin
             MAC_RST = 1;
         end

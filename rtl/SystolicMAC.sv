@@ -34,7 +34,7 @@ module SystolicMAC(
             out = 32'b0;
             acc = 32'b0;
         end else begin
-            out = (opx * opy) + acc;
+            out = 32'($signed(opx) * $signed(opy)) + acc;
             acc = out;
         end
     end
