@@ -10,6 +10,12 @@ How to Use:
   Load outpout mat addr to    0x1100100C
   Load any value to           0x11001000 to begin 
 
+## OTHER WORK LOADS USED TO TEST
+Multi-Cycle: Made in CPE 233
+Pipelined: Made in CPE 333, partly verified by AI, all human writen RTL.
+
+## OTHER WORK DISCLOSURE
+The OTTER itself was from CPE 333 and CPE 233. Modules like the Seven segment display and parts of the original memory module were made by the Professors at Cal Poly SLO.
 
 ## AI Use Disclosure
 
