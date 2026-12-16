@@ -1,5 +1,14 @@
 # matrix-accelerato
 Drew &amp; Mariella's Matrix-Accelerator
+CPU: Pipelined RV32I
+Interface: Simple memory mapped
+Systolic Array: MMIO controlled in software and FSM.
+
+How to Use:
+  Load start of mat A addr to 0x11001004
+  Load start if mat B addr to 0x11001008
+  Load outpout mat addr to    0x1100100C
+  Load any value to           0x11001000 to begin 
 
 
 ## AI Use Disclosure
