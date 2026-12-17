@@ -34,8 +34,6 @@ module Interconnect(
     output logic DMEM_WE,
     output logic LEDS_WE,
     output logic SSEG_WE,
-
-    output logic SYS_WE,
     output logic [31:0] IOBUS_in
     );
 
@@ -57,19 +55,14 @@ module Interconnect(
         DMEM_WE = 1'b0;
         LEDS_WE = 1'b0;
         SSEG_WE = 1'b0;
-        SYS_WE = 1'b0;
         if(address >= 32'h11000000) begin
             case(address)
                 32'h11000020: LEDS_WE = WE; //LEDS
                 32'h11000040: SSEG_WE = WE;//SSEG
-                32'h11001000: SYS_WE = WE; //Control Reg
-                32'h11001004: SYS_WE = WE; //Input Mat addr
-                32'h11001008: SYS_WE = WE; //Output mat addr
-                32'h1100100C: SYS_WE = WE; //Output mat addr
-                default: SYS_WE = 1'b0;
             endcase
         end else
-        if(address >= 32'h00010000)begin
+        //if(address >= 32'h00003f60)begin
+        if(address >= 32'h0001_0000 && address < 32'h0001_2000)begin
             DMEM_RDEN = RDEN;
             DMEM_WE = WE;
         end else begin
@@ -94,7 +87,8 @@ module Interconnect(
                     32'h11000000: mmio_q <= SWITCHES;
                     default: mmio_q <= 32'b0;
                 endcase
-            end else if (address >= 32'h1000) begin
+            //end else if (address >= 32'h3F60) begin //Normal
+            end else if (address >= 32'h0001_0000 && address < 32'h0001_2000) begin //Testall
                 region_q <= READ_DMEM;
             end else begin
                 region_q <= READ_NONE;
