@@ -1,3 +1,5 @@
+Code repo for CPE 5300 Class Project
+
 # matrix-accelerator
 Drew &amp; Mariella's Matrix-Accelerator
 CPU: Pipelined RV32I
